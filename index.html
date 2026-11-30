@@ -474,6 +474,12 @@ function chime(){
   } catch(e){}
 }
 
+/* ---------- tablet pings (sent from this device's own internet) ---------- */
+function sendNtfy(ping){
+  if (!ping || !ping.topic) return;
+  try { fetch('https://ntfy.sh/', { method:'POST', body: JSON.stringify(ping) }).catch(()=>{}); } catch(e){}
+}
+
 /* ---------- server calls ---------- */
 async function api(body){
   const res = await fetch(CONFIG.ALERTS_URL.trim(), {
@@ -923,6 +929,7 @@ $('msgForm').addEventListener('submit', async e => {
     if (!r.ok){ toast(r.message || 'Could not send'); if (r.error === 'bad_pin'){ memPin=''; store.del('doblexo_owner_pin'); showPin('Please enter your owner PIN'); } return; }
     $('msgIn').value = '';
     DATA.messages = r.messages; renderMessages();
+    sendNtfy(r.ping);
     toast('Sent to the shop ✓');
   } catch(err){ toast('Can’t reach the shop — not sent'); }
   finally { $('msgSend').disabled = false; $('msgSend').textContent = 'SEND'; }
