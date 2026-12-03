@@ -40,23 +40,24 @@
 
   /* ---------- top bar ---------- */
   header{
-    display:flex;align-items:center;gap:18px;
-    border:1px solid var(--line);border-radius:14px;padding:8px 18px;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
+    border:1px solid var(--line);border-radius:14px;padding:5px 18px;
     background:linear-gradient(90deg,rgba(1,24,189,.35),rgba(6,18,60,.4) 40%,rgba(250,125,225,.12));
     box-shadow:0 0 24px rgba(63,109,255,.25) inset;
   }
-  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1}
+  .hleft{display:flex;align-items:center;gap:14px;justify-self:start}
+  .clock{justify-self:end}
   .brand b{font-family:'Orbitron';font-weight:900;font-size:26px;letter-spacing:.06em;
     background:linear-gradient(90deg,#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
   .brand span{font-size:12px;color:var(--ice);letter-spacing:.35em;margin-top:4px}
-  .link{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ice);
-    border-left:1px solid var(--line);padding-left:18px;letter-spacing:.12em}
+  .link{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ice);letter-spacing:.12em}
   .dot{width:10px;height:10px;border-radius:50%;background:#5dffb0;box-shadow:0 0 10px #5dffb0;animation:blink 2s infinite}
   .sample{font-size:12px;letter-spacing:.2em;color:var(--bg);background:var(--pink);
     padding:3px 9px;border-radius:20px;font-weight:700}
   .spacer{flex:1}
   .clock{text-align:right;line-height:1}
-  .clock .t{font-family:'Orbitron';font-size:34px;font-weight:700;color:#fff;text-shadow:0 0 14px var(--glow)}
+  .clock .t{font-family:'Orbitron';font-size:30px;font-weight:700;color:#fff;text-shadow:0 0 14px var(--glow)}
   .clock .d{font-size:14px;color:var(--ice);letter-spacing:.25em;margin-top:4px}
 
   /* ---------- main grid ---------- */
@@ -110,14 +111,41 @@
   .bar.today i{background:linear-gradient(180deg,var(--pink),rgba(250,125,225,.25));box-shadow:0 0 10px rgba(250,125,225,.5)}
   .bar small{font-size:12px;color:var(--dim);letter-spacing:.08em}
 
+  /* to-dos */
+  .todos{flex:1}
+  .td{display:flex;align-items:center;gap:10px;padding:4px 2px;border-bottom:1px dashed rgba(63,109,255,.18)}
+  .td .ck{flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid var(--glow);background:transparent;
+    display:grid;place-items:center;color:var(--bg);font-size:13px;font-weight:900;cursor:pointer;padding:0}
+  .td .ck{min-height:0;min-width:0;letter-spacing:0;font-family:inherit;line-height:1}
+  .td .ck:hover{box-shadow:0 0 10px var(--glow)}
+  .td .tx{flex:1;min-width:0;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td .due{font-size:12px;letter-spacing:.08em;color:var(--ice);border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+  .td.late .due{color:var(--pink);border-color:var(--pink);text-shadow:0 0 6px rgba(250,125,225,.6)}
+  .td.today .due{color:#fff;border-color:var(--glow);background:rgba(63,109,255,.25)}
+  .td.done .ck{background:var(--glow);border-color:var(--glow)}
+  .td.done .tx{color:var(--dim);text-decoration:line-through}
+  .td .rm{background:none;border:none;box-shadow:none;min-height:0;min-width:0;color:var(--dim);font-size:14px;cursor:pointer;padding:2px 4px;visibility:hidden}
+  .td.done .rm,.td:hover .rm{visibility:visible}
+  .todoadd{display:flex;gap:6px;margin-top:6px}
+  .todoadd input,.todoadd select{min-width:0;background:rgba(2,6,21,.7);border:1px solid var(--line);border-radius:8px;
+    color:#fff;font:inherit;font-size:14px;padding:6px 8px}
+  .todoadd #todoIn{flex:1}
+  .todoadd select{flex:0 0 auto;color:var(--ice)}
+  .todoadd input[type=date]{flex:0 0 130px;color-scheme:dark}
+  .todoadd button{flex:0 0 34px;min-height:0;padding:0;border-radius:8px;border:1px solid var(--glow);background:rgba(63,109,255,.25);
+    color:#fff;font-size:20px;line-height:1;cursor:pointer}
+  .todoadd button:disabled{opacity:.5}
+
   /* sales */
   #salesPanel{display:flex;flex-direction:column}
   .salesbox{flex:1;min-height:0;display:flex;flex-direction:column}
   .salesbox .sbars{flex:1;height:auto;min-height:70px}
-  .salesbox .sl{padding:9px 0}
-  .salesbox .sl .k{font-size:15px}
-  .salesbox .sl .v{font-size:30px}
-  .salesbox .sl .was{font-size:15px;margin-top:2px}
+  .salesbox .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .salesbox .sl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:2px 0 6px;border-bottom:none}
+  .salesbox .sl .k{font-size:12px;letter-spacing:.12em}
+  .salesbox .sl .v{font-size:22px;text-align:left}
+  .salesbox .sl .was{font-size:12px}
+  .salesbox .sbars{min-height:50px;margin-top:4px}
   .salesbox .sbar small{font-size:13px}
   .salesbox .sbar .pair i{max-width:18px}
   .sl{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px;padding:5px 0;border-bottom:1px dashed rgba(63,109,255,.18)}
@@ -136,6 +164,16 @@
   .skey b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 
   /* center core */
+  /* mascot hologram behind the ring */
+  .corepanel{position:relative;overflow:hidden}
+  .corepanel .mascot{position:absolute;inset:6% 4%;background:center/contain no-repeat;
+    opacity:.2;filter:drop-shadow(0 0 10px rgba(63,109,255,.9));pointer-events:none;
+    animation:holo 6s ease-in-out infinite}
+  .corepanel .mascot::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(2,6,21,.55) 0 2px,transparent 2px 5px)}
+  .corepanel .core{position:relative;z-index:1}
+  @keyframes holo{0%,100%{opacity:.16}50%{opacity:.24}}
+  @media (prefers-reduced-motion: reduce){.corepanel .mascot{animation:none}}
   .core{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
   .core svg{width:100%;height:100%;max-height:430px;overflow:visible}
   .spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
@@ -171,7 +209,7 @@
 
   /* ticker */
   footer{border:1px solid var(--line);border-radius:12px;overflow:hidden;white-space:nowrap;
-    background:rgba(6,18,60,.5);padding:8px 0;font-size:15px;color:var(--ice);position:relative}
+    background:rgba(6,18,60,.5);padding:5px 0;font-size:14px;color:var(--ice);position:relative}
   footer .lbl{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 14px;
     background:var(--blue);color:#fff;font-family:'Orbitron';font-size:12px;letter-spacing:.2em;z-index:2;
     box-shadow:8px 0 16px var(--bg)}
@@ -303,21 +341,35 @@
 
 <div class="app">
   <header>
+    <div class="hleft">
+      <div class="link" id="link"><span class="dot"></span> <span id="linkTxt">CONNECTING…</span></div>
+      <span class="sample" id="previewTag" style="display:none" title="No server connected — showing made-up alerts">PREVIEW MODE</span>
+    </div>
     <div class="brand"><b>doblexo</b><span>OWNER COMMAND CENTER</span></div>
-    <div class="link" id="link"><span class="dot"></span> <span id="linkTxt">CONNECTING…</span></div>
-    <span class="sample" id="previewTag" style="display:none" title="No server connected — showing made-up alerts">PREVIEW MODE</span>
-    <div class="spacer"></div>
     <div class="clock"><div class="t" id="time">--:--</div><div class="d" id="date">—</div></div>
   </header>
 
   <main>
     <!-- LEFT -->
     <section class="col">
-      <div class="panel hot" id="alertPanel" style="flex:0 0 27%;min-height:170px">
+      <div class="panel hot" id="alertPanel" style="flex:1 1 0">
         <div class="ph"><h2>STAFF ALERTS</h2><span class="badge" id="alertCount">0 OPEN</span></div>
         <div class="scroll" id="alerts"></div>
       </div>
-      <div class="panel" id="salesPanel" style="flex:1;min-height:0">
+      <div class="panel" id="todoPanel" style="flex:1 1 0">
+        <div class="ph"><h2>THINGS TO DO</h2><span class="badge ok" id="todoCount">—</span></div>
+        <div class="scroll todos" id="todos"><div class="clk-empty">Loading…</div></div>
+        <form class="todoadd" id="todoForm" autocomplete="off">
+          <input id="todoIn" maxlength="200" placeholder="Add a to-do…" aria-label="New to-do">
+          <select id="todoDue" aria-label="Due">
+            <option value="">No date</option><option value="0">Today</option><option value="1">Tomorrow</option>
+            <option value="pick">Pick date…</option>
+          </select>
+          <input type="date" id="todoDate" hidden aria-label="Due date">
+          <button type="submit" id="todoAdd" aria-label="Add to-do">+</button>
+        </form>
+      </div>
+      <div class="panel" id="salesPanel" style="flex:1 1 0">
         <div class="ph"><h2>SALES THIS WEEK</h2><span class="meta" id="salesMeta"></span></div>
         <div id="sales" class="salesbox"><div class="clk-empty">Loading…</div></div>
       </div>
@@ -325,7 +377,8 @@
 
     <!-- CENTER -->
     <section class="col">
-      <div class="panel" style="flex:1">
+      <div class="panel corepanel" style="flex:1">
+        <div class="mascot" aria-hidden="true"></div>
         <div class="core"><svg viewBox="0 0 400 400" id="core" role="img" aria-label="Shop status overview"></svg></div>
       </div>
       <div class="shifts">
@@ -386,6 +439,7 @@ const DATA = {
   alerts: [],          // open alerts only: {row, time, type, details, staff}
   schedule: undefined, // shifts from the schedule sheet: {date, name, start, end}
   messages: undefined, // owner -> shop messages, newest first
+  todos: undefined,    // owner to-do list: {id, text, due, done}
   daily: undefined,    // {items:[{key,label}], nights:[{date, counts, initials}]}
   alertsWeek: [0,0,0,0,0,0,0],
   sales: undefined,    // daily rows from the Toast emails: {date, guests, net, online}
@@ -555,6 +609,7 @@ async function refresh(fromPin){
   else { DATA.opening = Object.assign({}, DATA.opening, {loading:false, error:true}); DATA.closing = Object.assign({}, DATA.closing, {loading:false, error:true}); }
   renderShifts(); drawCore();
   DATA.messages = r.messages; renderMessages();
+  DATA.todos = r.todos === undefined ? null : r.todos; renderTodos();
   applyAlerts(r.alerts || []);
   renderClock();
   return true;
@@ -664,9 +719,9 @@ function renderSales(){
     let ch = '';
     if (b > 0){ const p = Math.round((a-b)/b*100); ch = `<span class="${p>=0?'up':'dn'}">${p>=0?'▲':'▼'} ${Math.abs(p)}%</span>`; }
     return `<div class="sl"><span class="k">${label}</span><span class="v">${fmt(a)}</span>
-      <span class="was">last week ${fmt(b)} ${ch}</span></div>`;
+      <span class="was">was ${fmt(b)} ${ch}</span></div>`;
   };
-  let h = line('GROSS SALES','net',money) + line('GUESTS','guests',v => String(Math.round(v))) + line('ONLINE ORDERS','online',money);
+  let h = '<div class="srow">' + line('GROSS SALES','net',money) + line('GUESTS','guests',v => String(Math.round(v))) + line('ONLINE','online',money) + '</div>';
   const max = Math.max(1, ...tw.map(r => r ? +r.net : 0), ...lw.map(r => r ? +r.net : 0));
   h += '<div class="sbars">' + D.map((d,i) => {
     const a = tw[i] ? +tw[i].net : 0, b = lw[i] ? +lw[i].net : 0;
@@ -841,7 +896,10 @@ function renderLists(){
 }
 
 /* ---------- center core ---------- */
+// doblexo mascot (no wordmark), light-blue on transparent, shown as a faint hologram
+const MASCOT = 'data:image/png;base64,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';
 function arc(r, frac){ const c = 2*Math.PI*r; return `stroke-dasharray="${c*frac} ${c}"`; }
+document.querySelector('.corepanel .mascot').style.backgroundImage = 'url(' + MASCOT + ')';
 function drawCore(){
   const o = DATA.opening, cl = DATA.closing;
   const open = DATA.alerts.length;
@@ -945,14 +1003,169 @@ $('sent').addEventListener('click', async e => {
   } catch(err){ toast('Can’t reach the shop — try again'); b.disabled = false; }
 });
 
-/* ---------- ticker ---------- */
-function renderTicker(){
-  const items = DATA.activity.length ? DATA.activity : ['No recent activity'];
-  $('ticker').innerHTML = items.map(a=>`<span>◆ ${a}</span>`).join('');
+/* ---------- things to do (owner only, saved in the "To-dos" tab) ---------- */
+function dueInfo(due){
+  if (!due) return { cls:'', label:'' };
+  const today = ymd(new Date()), t = new Date(); t.setDate(t.getDate()+1);
+  if (due < today){
+    const days = Math.round((new Date(today+'T12:00:00') - new Date(due+'T12:00:00')) / 864e5);
+    return { cls:'late', label: days === 1 ? 'Yesterday' : days + ' days late' };
+  }
+  if (due === today) return { cls:'today', label:'Today' };
+  if (due === ymd(t)) return { cls:'', label:'Tomorrow' };
+  const d = new Date(due+'T12:00:00'), diff = (d - new Date()) / 864e5;
+  return { cls:'', label: d.toLocaleDateString([], diff < 6 ? {weekday:'short'} : {month:'short', day:'numeric'}) };
 }
+function renderTodos(){
+  const box = $('todos'), badge = $('todoCount'), list = DATA.todos;
+  if (list === undefined){ box.innerHTML = '<div class="clk-empty">Loading…</div>'; return; }
+  if (list === null){ box.innerHTML = '<div class="clk-empty">Can’t read the to-do list</div>'; badge.textContent = '—'; return; }
+  const today = ymd(new Date());
+  const open = list.filter(t => !t.done), done = list.filter(t => t.done);
+  open.sort((a,b) => (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.id < b.id ? -1 : 1);
+  done.sort((a,b) => (b.doneAt || '') < (a.doneAt || '') ? -1 : 1);
+  const late = open.filter(t => t.due && t.due < today).length;
+  badge.textContent = late ? late + ' LATE' : open.length + ' TO DO';
+  badge.className = 'badge' + (late ? '' : ' ok');
+  $('todoPanel').classList.toggle('hot', late > 0);
+  if (!list.length){ box.innerHTML = '<div class="clk-empty">Nothing to do ✦ add one below</div>'; return; }
+  box.innerHTML = open.concat(done).map(t => {
+    const d = t.done ? { cls:'', label:'' } : dueInfo(t.due);
+    return `<div class="td ${t.done ? 'done' : d.cls}">
+      <button type="button" class="ck" data-ck="${esc(t.id)}" aria-label="${t.done ? 'Mark not done' : 'Mark done'}: ${esc(t.text)}">${t.done ? '✓' : ''}</button>
+      <span class="tx" title="${esc(t.text)}">${esc(t.text)}</span>
+      ${d.label ? `<span class="due">${esc(d.label)}</span>` : ''}
+      <button type="button" class="rm" data-rm-todo="${esc(t.id)}" aria-label="Delete: ${esc(t.text)}">✕</button></div>`;
+  }).join('');
+}
+async function todoCall(body, optimistic){
+  const before = DATA.todos;
+  if (optimistic){ DATA.todos = optimistic(before ? before.slice() : []); renderTodos(); }
+  if (!LIVE) return;
+  try {
+    const r = await api(body);
+    if (r.todos !== undefined) { DATA.todos = r.todos; renderTodos(); }
+    if (!r.ok){
+      toast(r.message || 'Could not save');
+      if (r.error === 'bad_pin'){ memPin=''; store.del('doblexo_owner_pin'); showPin('Please enter your owner PIN'); }
+      if (r.todos === undefined){ DATA.todos = before; renderTodos(); }
+    }
+  } catch(err){ DATA.todos = before; renderTodos(); toast('Can’t reach the sheet — not saved'); }
+}
+$('todoDue').addEventListener('change', e => {
+  const pick = e.target.value === 'pick';
+  $('todoDate').hidden = !pick;
+  if (pick){ $('todoDate').value = ymd(new Date()); $('todoDate').focus(); }
+});
+$('todoForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('todoIn').value.trim(); if (!text) return;
+  const sel = $('todoDue').value;
+  let due = '';
+  if (sel === 'pick') due = $('todoDate').value || '';
+  else if (sel !== ''){ const d = new Date(); d.setDate(d.getDate() + Number(sel)); due = ymd(d); }
+  $('todoIn').value = ''; $('todoDue').value = ''; $('todoDate').hidden = true;
+  const tmp = { id: 'tmp' + Date.now(), text, due, done:false };
+  await todoCall({ action:'addtodo', text, due }, l => l.concat(tmp));
+});
+$('todos').addEventListener('click', e => {
+  const ck = e.target.closest('[data-ck]'), rm = e.target.closest('[data-rm-todo]');
+  if (ck){
+    const id = ck.dataset.ck, t = (DATA.todos || []).find(x => x.id === id); if (!t || id.startsWith('tmp')) return;
+    const done = !t.done;
+    todoCall({ action:'todo', id, done }, l => l.map(x => x.id === id ? Object.assign({}, x, { done, doneAt: done ? new Date().toISOString() : '' }) : x));
+  } else if (rm){
+    const id = rm.dataset.rmTodo; if (id.startsWith('tmp')) return;
+    todoCall({ action:'deltodo', id }, l => l.filter(x => x.id !== id));
+  }
+});
+setInterval(renderTodos, 60000);   // "today" / "late" labels roll over at midnight
+
+/* ---------- ticker: coming up next + weather ---------- */
+const WX = { lat: 32.7287, lon: -96.6228 };   // Balch Springs, TX
+let weather = null;
+const WX_ICON = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️'
+  : c <= 67 || (c >= 80 && c <= 82) ? '🌧️' : c <= 77 || c === 85 || c === 86 ? '❄️' : '⛈️';
+const WX_WORD = c => c === 0 ? 'clear' : c <= 2 ? 'partly cloudy' : c === 3 ? 'cloudy' : c <= 48 ? 'foggy'
+  : c <= 55 ? 'drizzle' : c <= 67 ? 'rain' : c <= 77 ? 'snow' : c <= 82 ? 'showers' : c <= 86 ? 'snow' : 'storms';
+async function loadWeather(){
+  try {
+    const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX.lat + '&longitude=' + WX.lon +
+      '&current=temperature_2m,weather_code&hourly=precipitation_probability' +
+      '&daily=temperature_2m_max,temperature_2m_min,weather_code' +
+      '&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=2';
+    const r = await fetch(u); if (!r.ok) return;
+    weather = await r.json(); renderTicker();
+  } catch(e){}
+}
+function weatherItems(){
+  if (!weather || !weather.current) return [];
+  const out = [], c = weather.current, d = weather.daily;
+  out.push(`<b>Now ${Math.round(c.temperature_2m)}°</b> ${WX_ICON(c.weather_code)} ${WX_WORD(c.weather_code)}`);
+  if (d) out.push(`Today <b>${Math.round(d.temperature_2m_max[0])}°</b> / ${Math.round(d.temperature_2m_min[0])}°` +
+    (d.temperature_2m_max[0] >= 80 ? ' · iced drink weather 🧊' : d.temperature_2m_max[0] <= 50 ? ' · cozy hot drink day ☕' : ''));
+  // first hour during shop hours (7A–5P) with a 50%+ chance of rain
+  const h = weather.hourly, today = ymd(new Date()), nowH = new Date().getHours();
+  if (h && h.time){
+    for (let i = 0; i < h.time.length; i++){
+      const day = h.time[i].slice(0,10), hr = Number(h.time[i].slice(11,13));
+      if (day === today && hr >= Math.max(7, nowH) && hr < 17 && h.precipitation_probability[i] >= 50){
+        out.push(`🌧️ Rain likely around <b>${short(((hr+11)%12+1) + ':00 ' + (hr < 12 ? 'AM' : 'PM'))}</b> (${h.precipitation_probability[i]}%)`);
+        break;
+      }
+    }
+  }
+  if (d && d.time && d.time[1]) out.push(`Tomorrow ${WX_ICON(d.weather_code[1])} <b>${Math.round(d.temperature_2m_max[1])}°</b> / ${Math.round(d.temperature_2m_min[1])}°`);
+  return out;
+}
+function nextItems(){
+  if (!Array.isArray(DATA.schedule)) return [];
+  const now = new Date(), today = ymd(now), nowM = now.getHours()*60 + now.getMinutes();
+  const tmr = new Date(now); tmr.setDate(tmr.getDate()+1); const tKey = ymd(tmr);
+  const out = [];
+  // the rest of today: who's coming in and who's leaving
+  const ev = [];
+  DATA.schedule.filter(s => s.date === today).forEach(s => {
+    const a = mins(s.start), b = mins(s.end);
+    if (a != null && a > nowM) ev.push({ m:a, txt: isGap(s) ? `<b>Nobody scheduled</b> at ${short(s.start)} ✕` : `<b>${esc(s.name)}</b> in at ${short(s.start)}` });
+    if (b != null && b > nowM && !isGap(s)) ev.push({ m:b, txt:`${esc(s.name)} off at ${short(s.end)}`, off:true });
+  });
+  ev.sort((x,y) => x.m - y.m);
+  // shop closing time = latest end today; don't list everyone leaving at close
+  const close = Math.max(0, ...DATA.schedule.filter(s => s.date === today).map(s => mins(s.end) || 0));
+  ev.filter(e => !(e.off && e.m === close)).slice(0, 5).forEach(e => out.push(e.txt));
+  if (!ev.length) out.push('No more shift changes today');
+  // tomorrow's openers
+  const tm = DATA.schedule.filter(s => s.date === tKey && !isGap(s)).map(s => Object.assign({ a: mins(s.start) }, s)).filter(s => s.a != null);
+  if (tm.length){
+    const first = Math.min(...tm.map(s => s.a));
+    const names = tm.filter(s => s.a === first).map(s => esc(s.name));
+    const list = names.length > 1 ? names.slice(0,-1).join(', ') + ' & ' + names[names.length-1] : names[0];
+    out.push(`Tomorrow: <b>${list}</b> open at ${short(tm.find(s => s.a === first).start)}`);
+  }
+  if (DATA.schedule.some(s => s.date === tKey && isGap(s))) out.push('<b>Tomorrow has an open shift</b> ✕');
+  // weekly inventory is due Thursdays
+  const wd = now.getDay();
+  if (wd === 3) out.push('📦 Inventory count due <b>tomorrow</b>');
+  if (wd === 4) out.push('📦 Inventory count due <b>today</b>');
+  return out;
+}
+let lastTicker = '';
+function renderTicker(){
+  const items = nextItems().concat(weatherItems());
+  if (!items.length) items.push('Loading…');
+  const html = items.map(a => `<span>◆ ${a}</span>`).join('');
+  if (html === lastTicker) return;     // don't restart the scroll if nothing changed
+  lastTicker = html;
+  const tr = $('ticker');
+  tr.innerHTML = html;
+  tr.style.animationDuration = Math.max(30, items.length * 7) + 's';
+}
+setInterval(renderTicker, 60000);
+loadWeather(); setInterval(loadWeather, 30 * 60000);
 
 /* ---------- start ---------- */
-renderShifts(); renderAlerts(); renderTicker(); renderClock(); renderDaily(); renderSales();
+renderShifts(); renderAlerts(); renderTicker(); renderClock(); renderDaily(); renderSales(); renderTodos();
 const boot = $('boot');
 setTimeout(() => boot.classList.add('done'), 1900);
 boot.addEventListener('click', () => boot.classList.add('done'));
@@ -985,6 +1198,10 @@ if (LIVE){
     DATA.messages = [{id:'2',sent:new Date().toISOString(),text:'New lavender syrup recipe is live!',status:'Open'},
       {id:'1',sent:new Date(Date.now()-3*3600e3).toISOString(),text:'Catering pickup at 2pm, 3 dozen cold brews',status:'Seen',initials:'JE',seenAt:new Date(Date.now()-2.5*3600e3).toISOString()}];
     renderMessages();
+    { const d = n => { const x = new Date(); x.setDate(x.getDate()+n); return ymd(x); };
+      DATA.todos = [{id:'1',text:'Order more oat milk',due:d(-1),done:false},{id:'2',text:'Call the espresso tech',due:d(0),done:false},
+        {id:'3',text:'Post the winter menu on Instagram',due:d(2),done:false},{id:'4',text:'Pick up catering cups',due:'',done:false},
+        {id:'5',text:'Pay the water bill',due:d(0),done:true,doneAt:new Date().toISOString()}]; renderTodos(); }
     applyAlerts(SAMPLE_ALERTS.map(a => Object.assign({status:'Open'}, a))); renderClock();
   }, 2000);
 }
