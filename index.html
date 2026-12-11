@@ -577,6 +577,17 @@ $('pad').addEventListener('click', e => {
   else if (pinBuf.length < 12) pinBuf += k;
   $('pinErr').textContent = ''; drawPin();
 });
+// computer keyboards: type the PIN, Backspace to fix, Enter to submit
+document.addEventListener('keydown', e => {
+  if (!$('pin').classList.contains('show')) return;
+  let k = null;
+  if (/^[0-9]$/.test(e.key)) k = e.key;
+  else if (e.key === 'Backspace') k = '⌫';
+  else if (e.key === 'Enter') k = 'OK';
+  if (!k) return;
+  e.preventDefault();
+  const b = $('pad').querySelector(`[data-k="${k}"]`); if (b) b.click();
+});
 async function tryPin(){
   memPin = pinBuf;
   $('pinErr').textContent = 'Checking…';
