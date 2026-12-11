@@ -273,6 +273,7 @@
   .sent .m .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--white)}
   .sent .m .st{font-size:12px;letter-spacing:.08em;white-space:nowrap}
   .sent .m .st.wait{color:var(--pink)} .sent .m .st.seen{color:#5dffb0} .sent .m .st.gone{color:var(--dim)}
+  .clearall{min-height:0;padding:3px 10px;font-size:12px;letter-spacing:.12em;margin-left:8px;border-color:var(--line);background:transparent;color:var(--ice)}
   .sent .m button{min-height:30px;padding:2px 9px;font-size:12px;border-color:var(--pink);background:rgba(250,125,225,.12)}
   /* on the clock */
   .who-on{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed rgba(63,109,255,.18)}
@@ -404,7 +405,7 @@
         <div class="scroll" id="daily"></div>
       </div>
       <div class="panel" style="max-height:30vh">
-        <div class="ph"><h2>MESSAGE THE SHOP</h2><span class="meta" id="msgMeta"></span></div>
+        <div class="ph"><h2>MESSAGE THE SHOP</h2><span class="meta" id="msgMeta"></span><button type="button" class="clearall" id="msgClear" hidden>CLEAR ALL</button></div>
         <form class="msg" id="msgForm">
           <input id="msgIn" maxlength="300" placeholder="e.g. Catering pickup at 2pm ✨" aria-label="Message to the shop">
           <button type="submit" id="msgSend">SEND</button>
@@ -975,9 +976,10 @@ function renderMessages(){
     let st;
     if (m.status === 'Seen') st = `<span class="st seen">✓ ${esc(m.initials)} · ${esc(clockShort(m.seenAt))}</span>`;
     else if (m.status === 'Removed') st = '<span class="st gone">REMOVED</span>';
-    else st = `<span class="st wait">WAITING</span><button type="button" data-rm="${esc(m.id)}" aria-label="Remove message">✕</button>`;
-    return `<div class="m"><span class="t" title="${esc(m.text)}">${esc(m.text)}</span>${st}</div>`;
-  }).join('') || '<div class="m"><span class="t" style="color:var(--dim)">No messages yet</span></div>';
+    else st = `<span class="st wait">WAITING</span>`;
+    return `<div class="m"><span class="t" title="${esc(m.text)}">${esc(m.text)}</span>${st}<button type="button" data-rm="${esc(m.id)}" aria-label="Clear message">✕</button></div>`;
+  }).join('') || '<div class="m"><span class="t" style="color:var(--dim)">No messages in the last 24 hours</span></div>';
+  $('msgClear').hidden = !list.length;
 }
 function clockShort(iso){
   const t = new Date(iso); if (isNaN(t)) return '';
@@ -1006,12 +1008,24 @@ $('msgForm').addEventListener('submit', async e => {
 $('sent').addEventListener('click', async e => {
   const b = e.target.closest('button[data-rm]'); if (!b) return;
   b.disabled = true;
-  if (!LIVE){ DATA.messages = DATA.messages.map(m => m.id === b.dataset.rm ? Object.assign({}, m, {status:'Removed'}) : m); renderMessages(); return; }
+  if (!LIVE){ DATA.messages = DATA.messages.filter(m => m.id !== b.dataset.rm); renderMessages(); return; }
   try {
     const r = await api({ action:'removemsg', id: b.dataset.rm });
     if (!r.ok){ toast(r.message || 'Could not remove'); b.disabled = false; return; }
     DATA.messages = r.messages; renderMessages();
   } catch(err){ toast('Can’t reach the shop — try again'); b.disabled = false; }
+});
+
+$('msgClear').addEventListener('click', async () => {
+  if (!confirm('Clear all messages from the dashboard and the shop tablet?')) return;
+  const btn = $('msgClear'); btn.disabled = true;
+  if (!LIVE){ DATA.messages = []; renderMessages(); btn.disabled = false; return; }
+  try {
+    const r = await api({ action:'clearmsgs' });
+    if (!r.ok){ toast(r.message || 'Could not clear'); return; }
+    DATA.messages = r.messages; renderMessages(); toast('Messages cleared');
+  } catch(err){ toast('Can’t reach the shop — try again'); }
+  finally { btn.disabled = false; }
 });
 
 /* ---------- things to do (owner only, saved in the "To-dos" tab) ---------- */
